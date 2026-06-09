@@ -1,0 +1,30 @@
+services:
+  kafka:
+    image: apache/kafka:4.0.0
+    container_name: kafka
+    ports:
+      - "9092:9092"
+    environment:
+      # Broker ID
+      KAFKA_NODE_ID: 1
+
+      # Chạy chế độ KRaft (không cần Zookeeper)
+      KAFKA_PROCESS_ROLES: broker,controller
+
+      # Listener
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+
+      # Địa chỉ client dùng để kết nối
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+
+      # Listener dành cho controller
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+
+      # Controller quorum
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+
+      # Topic nội bộ
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+      # Cluster ID cố định
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk

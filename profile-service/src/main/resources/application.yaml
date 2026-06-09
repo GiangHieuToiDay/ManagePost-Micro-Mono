@@ -1,0 +1,27 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /profile
+
+spring:
+  application:
+    name: profile-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/profile_service?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh
+    username: root
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+app:
+  services:
+    file: http://localhost:8084
